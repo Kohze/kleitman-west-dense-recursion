@@ -1,21 +1,25 @@
 # Exact recursion at positive density in the Kleitman-West problem
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-dense-recursion/releases/download/v1.0.0/Exact-Recursion-at-Positive-Density.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/Exact-Recursion-at-Positive-Density.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/Exact-Recursion-at-Positive-Density.bib) · [Download all files](https://github.com/Kohze/kleitman-west-dense-recursion/releases/download/v1.0.0/Exact-Recursion-at-Positive-Density-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-dense-recursion/releases/download/v1.1.0/Exact-Recursion-at-Positive-Density.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/Exact-Recursion-at-Positive-Density.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/Exact-Recursion-at-Positive-Density.bib) · [Download all files](https://github.com/Kohze/kleitman-west-dense-recursion/releases/download/v1.1.0/Exact-Recursion-at-Positive-Density-source.zip)
 
 For fixed rank at least three, above half density and a fixed proportion away from the adjacent binomial sizes, every maximizing family consists of a complete family and an optimal link. A signed lexicographic order is optimal for a proportion tending to one of all sizes. We also obtain a second-order formula and classify maximizers at binomial sizes at least half the slice.
 
 The proof uses the uniform asymptotics and the scalar inequality of Jiasheng Zeng. It gives no effective starting dimension. The finite comparison table records five misses for the two constructions taken together.
 
+## Changes in v1.1.0
+
+Makes the local conclusion at a limiting tie explicit and distinguishes it from the global density hypothesis. [Previous edition](https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover the kernel calculation, exterior charges, degree identities and error estimates. The continuous analysis, selection arguments and full theorems rely on the written proofs.
 
-[DenseRecursion.lean](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/lean/DenseRecursion.lean) (15)
+[DenseRecursion.lean](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/lean/DenseRecursion.lean) (15)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/evidence/lean.txt) records 15 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/evidence/lean.txt) records 15 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 

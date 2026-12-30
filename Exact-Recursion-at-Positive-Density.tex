@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Exact recursion at positive density}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -38,11 +38,11 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Fix the rank $r\ge3$. At density bounded above one half we determine
+Fix the rank $r\ge3$. At density at least $1/2+\eps$ for fixed $\eps>0$ we determine
 the structure of every edge maximizer in a Johnson graph whenever
 the size lies a fixed proportion of the way between consecutive
 binomial coefficients. The answer consists of a complete family
@@ -568,7 +568,7 @@ scales permit a common positive $\tau$.
 \section{Exactness and the passage back through shifts}
 \begin{proof}[Proof of Theorem~\ref{rec}]
 First take an optimizer satisfying the initial approximation of
-Section 4 with limiting density above half. Pass to a subsequence
+Section 4 with limiting density at least half. Pass to a subsequence
 with $t/S_k\to\theta\in(0,1)$. In \eqref{almostlink} let $h$
 count missing words on $A_*$, let $y$ count words outside
 $\cl{A_*\cup\{v\}}$, and let $z=t+h-y$ count actual link words.
@@ -614,6 +614,19 @@ avoids any accumulation of errors over the shifts. Subsequence
 extraction gives the stated uniformity.
 \end{proof}
 
+\paragraph{The local conclusion at a tie.}
+In a chosen orientation, suppose that $m/V\to p\in[1/2,1]$,
+$t/S_k\to\theta\in(0,1)$, and the maximizers in question differ
+from a complete family by $o(n^r)$ words. The first part of the
+proof gives the exact link description for this sequence, even if
+$m/V$ approaches $1/2$ from below. Indeed $a=p^{1/r}$ satisfies
+$a^{-l}-1\le 2^{(r-1)/r}-1<1$ and $j(1-a)<1$ for $j\le l=r-1$.
+Thus the exterior and rounding bounds retain their strict margins,
+and both link insertions take place at limiting densities in $(0,1)$.
+The fixed gap in Theorem~\ref{rec} selects the complete orientation
+for all shifted maximizers. At a tie the local conclusion requires
+the approximation in the specified orientation.
+
 \begin{proof}[Proof of Theorem~\ref{bin}]
 For \eqref{second} take shifted maximizers and use
 Lemma~\ref{shifted} on subsequences of converging density,
@@ -642,7 +655,7 @@ at a tie. The case $N_k=V$ is immediate.
 \section{Finite comparisons and scope}
 As a check on the normalization we used a table of exact edge
 counts through dimension thirteen from the accompanying signed-order
-computations. The program \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/checks/dense_recursion.py}{\texttt{dense\_recursion.py}} reads that
+computations. The program \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/checks/dense_recursion.py}{\texttt{dense\_recursion.py}} reads that
 table as input. For $6\le n\le13$, $3\le r\le n/2$ and
 $V/2\le m<V$, it compares the two constructions in \eqref{second}
 with the table. The first is optimal in $4046$ of $4180$ tests.
@@ -665,7 +678,7 @@ The input table is supplied for comparison. Its optimality is
 independent of the proof and is not certified by this program.
 The program also tests the scalar kernel calculation on $910$
 rational laws and the transfer count on $336$ finite examples.
-Lean 4.34.1 checks $15$ declarations in \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/lean/DenseRecursion.lean}{\texttt{DenseRecursion.lean}}
+Lean 4.34.1 checks $15$ declarations in \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/lean/DenseRecursion.lean}{\texttt{DenseRecursion.lean}}
 covering the kernel comparison, charging estimates, degree identities
 and the arithmetic of the final error correction. The analytic
 limits, combinatorial reductions and main theorems rely on the
@@ -678,10 +691,10 @@ are within its error. The proof gives no explicit starting dimension.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/Exact-Recursion-at-Positive-Density.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/Exact-Recursion-at-Positive-Density.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
