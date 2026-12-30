@@ -1,0 +1,698 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Exact recursion at positive density in the Kleitman-West problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact recursion at positive density}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\title{\vspace{-30pt}\bfseries\color{ink}Exact recursion at positive density\\in the Kleitman--West problem}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the rank $r\ge3$. At density bounded above one half we determine
+the structure of every edge maximizer in a Johnson graph whenever
+the size lies a fixed proportion of the way between consecutive
+binomial coefficients. The answer consists of a complete family
+and an optimal link of rank $r-1$. Consequently a signed
+lexicographic order is optimal for a proportion tending to one
+of all sizes. We also obtain an additive $o(n^r)$ formula at
+positive density, including the competition at one half.
+At a binomial size at least half the slice, the complete family
+is the unique type of optimizer for all sufficiently large $n$,
+with its complement allowed in case of equality.
+We use Zeng's uniform asymptotic theorem and a strict form of
+the equality analysis in the continuous problem.
+\end{abstract}
+
+\section{Statements}
+In $J(n,r)$ vertices are the $r$-subsets of $[n]$, adjacent if
+they differ by one exchange. Let $e(X)$ count induced edges and
+$M_r(n,m)$ be its maximum for $|X|=m$. Write
+\[
+ V=\binom nr,\quad D=r(n-r),\quad \cl A=\binom Ar,\quad
+ N_k=\binom kr,\quad S_k=\binom{k}{r-1}.
+\]
+Here and below rank is fixed and sufficiently large dimensions
+may depend on it. Given $0<m<V$ write $m=N_k+t$ with
+$0\le t<S_k$. Put
+\begin{equation}\label{candidate}
+ B_k=r(k-r)N_k,\quad c_k=k-r+1,\qquad
+ R(m)=B_k+2c_kt+2M_{r-1}(k,t).
+\end{equation}
+This is the best \emph{doubled} edge count between $\cl A$ and
+$\cl{A\cup\{v\}}$, where $|A|=k$ and $v\notin A$. Each extra
+word has $c_k$ neighbors in $\cl A$. The extra words with $v$
+erased form the link. At $m=V$ put $R(V)=B_n$.
+
+\begin{theorem}[Exact recursion]\label{rec}
+Fix $r\ge3$ and $\eps>0$. For all sufficiently large $n$, if
+\[
+ m\ge(1/2+\eps)V,\qquad \eps S_k\le t\le(1-\eps)S_k,
+\]
+then $2M_r(n,m)=R(m)$. Every maximizer is between the two
+complete families in \eqref{candidate}, up to relabeling, and its
+link maximizes the number of edges at size $t$. Conversely every
+such choice is optimal.
+\end{theorem}
+
+\begin{corollary}\label{almost}
+For each fixed $r$, all but $o(V)$ sizes admit an optimal initial
+segment of some signed lexicographic order. Such an order chooses
+a coordinate order and the preferred bit separately at each coordinate.
+\end{corollary}
+\begin{proof}
+Rank one is immediate. At rank two the quasi-complete and quasi-star
+alternatives of Ahlswede and Katona \cite{AK} give signed segments.
+Complementing a family reverses the order and preserves optimality,
+since $2e(X^c)=2e(X)+D(V-2m)$. Work above half. The unused central
+interval and the endpoint strips cost $O(\eps V+n)$ sizes by
+$\sum_{k=r-1}^{n-1}S_k=V$. For the rest, the induction hypothesis
+at rank $r-1$ excludes $o(S_k)$ residual sizes at each $k$,
+uniformly since $k$ is of order $n$. First prefer zero on the
+letters outside $A\cup\{v\}$, then zero at $v$, then use the
+link order. Sum over $k$ and let $\eps$ decrease to zero.
+\end{proof}
+
+\begin{theorem}[Second order and binomial sizes]\label{bin}
+Fix $r\ge3$. Uniformly for $\eps V\le m\le(1-\eps)V$ with
+$\eps>0$ fixed,
+\begin{equation}\label{second}
+ 2M_r(n,m)=\max\{R(m),R(V-m)+D(2m-V)\}+o(n^r).
+\end{equation}
+If $m=N_k\ge V/2$, for all sufficiently large $n$ the only
+maximizers are $\cl A$ for $|A|=k$, and their complements when
+$m=V/2$. For any fixed limiting density strictly between zero
+and one half, complete families of that density are suboptimal.
+\end{theorem}
+
+The leading dense term has order $n^{r+1}$. In \eqref{second}
+one can replace the link term by its leading continuous formula,
+given below. The error in Theorem~\ref{rec} is zero. Its
+restriction on $t$ is essential to the proof. In particular
+Corollary~\ref{almost} makes no assertion for each individual size.
+
+\paragraph{Context and strategy.}
+Ahlswede and Katona \cite{AK} solved the graph case. Zeng
+\cite{Zeng} proved uniform relative asymptotics by combining a
+continuous inequality with extraction of families with common
+cores. We use both results from \cite{Zeng} and retain the costs of
+edges into an existing complete family. The main additional issue
+is to rule out even a single missing word or a single extra word
+at the wrong coordinate. We first identify the continuous equality
+cases. At the next scale we charge edges according to the number
+of exterior letters. A strict insertion estimate in a dense link
+then absorbs the last errors. All statements about unshifted
+maximizers will follow by returning along a sequence of shifts.
+
+\section{Continuous equality and the first approximation}
+For $d\ge1$ put
+\[
+ F_d(x)=\max\{x^{1+1/d},2x-1+(1-x)^{1+1/d}\},\quad
+ h_d(x)=x-F_d(x),\quad G_d(x)=\lfloor x\rfloor+F_d(\{x\}),
+\]
+where braces indicate fractional part. The first entry in the
+maximum wins for $x\ge1/2$, strictly above half in the open
+interval when $d>1$, by taking two derivatives of the difference.
+Thus $h_d$ is symmetric, strictly concave, zero at the endpoints
+and has right derivative $1/d$ at zero. Write $H_d(u)=h_d(\{u\})$
+on the real line. Then
+\begin{equation}\label{subadd}
+ H_d(u+v)\le H_d(u)+H_d(v),
+\end{equation}
+strictly when neither argument is integral. Use strict concavity
+for fractional parts of sum at most one, and reflection otherwise.
+In particular $H_d$ is $1/d$-Lipschitz.
+
+\begin{lemma}\label{equality}
+Let $W$ be a measurable symmetric downset in $[0,1]^r$ of volume
+$p\in[1/2,1)$. Equality in
+\[
+ J(W)=\frac2r\int_W \sum_i x_i\dd x\le F_r(p)
+\]
+requires $W=[0,p^{1/r}]^r$ up to null sets. At $p=1/2$ the
+reflected complement of this cube is also possible.
+\end{lemma}
+\begin{proof}
+We detail how to obtain necessity from Zeng's inequalities.
+The case $r=1$ is immediate. Set $d=r-1$, let $X$ be the
+volume of the section at a uniform last coordinate, and put
+$\gamma=\mathbb E|X-X'|/2$ for an independent copy. The slices
+are nested and symmetry gives $J(W)=p-\gamma$. Integrating the
+dimension $d$ bound on the slices gives $\mathbb E h_d(X)\le\gamma$
+as in \cite[Lemma 3.5]{Zeng}. Under equality, $\gamma=p-p^{1+1/r}$
+and \cite[Lemma 3.3]{Zeng} gives
+\[
+ \mathbb E h_d(X)\ge p-p^{1+2/d}(p-\gamma)^{-1/d}=\gamma.
+\]
+Write $K=p(1-p)-\gamma>0$, $b=p^2/(p-\gamma)=p^{d/r}$.
+In particular $1/2<b<1$.
+
+We claim the law is supported on $\{0,1-b,b,1\}$. By
+\cite[Lemma 2.1]{Zeng}, for any continuous symmetric concave $h$
+vanishing at the endpoints with $h(x)/\sqrt{x(1-x)}$ nondecreasing
+up to $1/2$, one has
+\[
+ \mathbb E h(X)\ge (p-\gamma)h(1-b)/p.
+\]
+The right side equals $\gamma$ for $h=h_d$. We can subtract from
+$h_d$ a sufficiently small positive multiple of any smooth nonnegative
+symmetric bump supported away from $0,1,1-b,b$. Indeed on each
+half the second derivative is strictly negative. For $0<x<1/2$
+the ratio has positive derivative, since with $y=1-x$ and $s=1/d$
+\[
+ y^{-s}-1\le s(y^{-1}-1)<2s(1-y)
+\]
+by convexity in $s$. For bumps meeting the midpoint when $d>1$
+the strict derivative bound persists up to the left endpoint of
+the right half by the strict first inequality there. The downward
+jump in $h_d'$ is unchanged. For $d=1$ the ratio is
+$\sqrt{x(1-x)}$, with strictly negative second derivative near
+its stationary midpoint, a property preserved under a small
+symmetric perturbation. Thus every such bump has zero expectation.
+A countable cover proves the claim.
+
+Let $w$ be the total interior mass. Equality gives $w=(p-\gamma)/p$.
+Now
+\[
+ K=\mathbb E[\min(X,X')-XX']=w^2 b(1-b).
+\]
+The integrand is zero for endpoint arguments and strictly less than
+$b(1-b)$ for distinct interior arguments. Hence only one interior
+atom occurs. If it is $b$, its mass already accounts for the mean.
+If it is $1-b$, the reflected variable has mean at least $wb=p$,
+forcing $p=1/2$ and no mass at zero in the original law.
+In the first case the section volumes vanish above $w=p^{1/r}$.
+By symmetry $W$ lies in the cube of side $w$ modulo null sets,
+so the volume forces equality. The second case follows by reflection
+and complementation.
+\end{proof}
+
+\begin{lemma}\label{shifted}
+At fixed rank, let shifted maximizers have limiting density
+$p\in[1/2,1]$. After passing to a subsequence they differ in
+$o(n^r)$ words from a complete family on $(p^{1/r}+o(1))n$
+letters, allowing family complementation at half.
+\end{lemma}
+\begin{proof}
+Use \cite[Lemmas 3.1, 3.2 and 3.5]{Zeng}. To spell out the limiting
+argument, associate grid boxes of side $1/n$ to all permutations
+of the words, taking the downward closure. Shifting ensures that
+only boxes with repeated indices can be added, of total measure
+$O(1/n)$. A shifted word $i_1<\cdots<i_r$ contributes
+$\sum_j(i_j-j)$ edges to earlier words. Thus the integral $J$
+equals $2r!e(X)/(rn^{r+1})+O(1/n)$.
+Downsets are precompact in measure. On a grid of mesh $1/L$ the
+inner and outer approximations differ by $O_r(1/L)$ in volume,
+by translating the outer approximation down one step in every
+coordinate and discarding the boundary strips. Diagonal extraction
+gives convergence in measure to a symmetric downset (take the
+liminf along an almost everywhere convergent subsequence).
+The complete construction edited by $o(n^r)$ words attains the
+limiting bound. Apply Lemma~\ref{equality} or use full volume at
+$p=1$, and return to the grid. At half the reflected complement
+amounts to complementation and a permutation of letters.
+\end{proof}
+
+\section{Sparse scales and the cost of exterior words}
+We record the consequences of \cite[Theorem 1.1]{Zeng} used below.
+For a fixed rank $d$, ground size $w\to\infty$ and
+$1\le z\le\binom wd$, choose a subsequence and $0\le j\le d$
+with $z=\Omega(w^j)$ and $z=o(w^{j+1})$. For $j\ge1$ put
+$Q_j(w)=w^j/j!$. Then
+\begin{equation}\label{scale}
+ 2M_d(w,z)=jw\{z-Q_j(w)H_j(z/Q_j(w))\}+o(wz).
+\end{equation}
+For $j=0$ the right side is simply $o(wz)$. Indeed at indices
+$i<j$ in Zeng's expression use $G_i(x)=x+O(1)$ and at $i>j$
+use $G_i(x)=(1-1/i)x+o(x)$ at zero. The linear contributions
+cancel the correction term. For $j=d$ an argument of $H_d$ can
+also be replaced by $z/\binom wd$ at cost $o(wz)$ at this scale.
+Rank one and size one follow directly. In particular quantities
+at the same ground size but two different ranks agree to $o(wz)$
+when both ranks admit this scale.
+
+\begin{lemma}[Exterior cost]\label{exterior}
+Let $|A|=w$ with $w/n\to a\in[2^{-1/r},1]$.
+Suppose $Y$ is a family outside $\cl A$ with
+$y=|Y|=o(n^{r-1})$. Then
+\begin{equation}\label{extsmall}
+ 2e(Y)+2e(Y,\cl A)\le 2wy+2M_{r-1}(w,y)+o(ny).
+\end{equation}
+Here $e(X,Z)$ counts edges between disjoint families. More generally
+for $y=o(n^r)$, $y=\Omega(n^j)$, $y=o(n^{j+1})$ and
+$1\le j\le r-1$, an upper bound is
+\begin{equation}\label{extgeneral}
+ (j+2)wy-jwQ_j(w)H_j(y/Q_j(w))+o(ny).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A word with exactly one exterior letter has $c_w$ neighbors in
+$\cl A$ and other exterior words have none. This proves the
+$j=0$ case of \eqref{extsmall} since $e(Y)\le y^2/2$.
+For $j\ge1$ we describe the separate contributions in
+\eqref{extgeneral}. Write $Q=Q_j(w)$. Extract all cores $I$ of
+size $r-j$ occurring in at least $\delta n^j$ words, with $\delta$
+tending to zero sufficiently slowly. Their number $b$ is at most
+$2^r y/(\delta n^j)=o(n)$. Words on two cores number
+$O(b^2 n^{j-1})=o(y)$, choosing $\delta$ with
+$y/(\delta^2 n^{j+1})\to0$. Discard these words at cost $o(ny)$.
+A word missing a given core has at most $r$ neighbors containing it,
+so edges joining different pieces cost $O(rby)=o(ny)$.
+The remaining unassigned family $Z$ has every such link of size
+$o(n^j)$.
+
+\paragraph{One core.}
+Erase $I$. If $I$ contains an exterior letter, separate its link
+into $P$ on the inner letters and $E$ on the rest. If $I$ is inside,
+$P$ is empty. The part $P$ has at most $w$ neighbors per word
+in $\cl A$. Within the link $E$ all edges to $P$ and all
+contacts with $\cl A$ together are bounded by the edges to the
+full inner $j$-slice $C$. Indeed if $I$ is inside these contacts
+change the only exterior letter, and if $I$ is outside there
+are no contacts from $E$ to $\cl A$.
+For $u=|P|/Q$ and $v=|E|/Q$, in units $wQ$ the two upper
+bounds on the doubled contributions are
+\begin{align}
+ 2u+jF_j(u)&=(j+2)u-jh_j(u),\label{pure}\\
+ j((1+v)^{1+1/j}-1)&\le (j+2)v-jh_j(v).\label{mixed}
+\end{align}
+These estimates allow additive $o(1)$ per core. The first uses
+the dense bound in $C$. For the second count $2e(C\cup E)-2e(C)$
+and apply the dense bound on $n-|I|$ letters. The starting density
+is $a^j+o(1)>1/2$ and $v\le a^{-j}-1+o(1)<1$.
+All the bounded changes in ground sizes affect these estimates
+by $o(1)$. For the inequality in \eqref{mixed}, integrate
+the concave derivative of $x^{1+1/j}$ on $[1-v,1+v]$ and use
+$F_j(v)\ge2v-1+(1-v)^{1+1/j}$. For $j>1$ it is strict at every
+positive $v$. The total error can be taken $o(ny)$ by letting
+$\delta$ decrease more slowly than the uniform dense errors in
+units $wQ$.
+
+\paragraph{Unassigned words.}
+We prove the stronger bound
+\begin{equation}\label{diff}
+ 2e(Z)+2e(Z,\cl A)\le (j+1)w|Z|+o(ny).
+\end{equation}
+A direction of a word is an exchange removing a specified letter.
+Call it active if the remaining $(r-1)$-set, called a line, has
+at least $\lambda n$ extensions in $Z$. Fix $\lambda>0$ first.
+Except for $o(y)$ words at most $j-1$ directions are active.
+Indeed if $j$ directions are active, fixing the other letters
+gives a link of rank $j$ in which all directions at this word
+are active. In any such link of size $z=o(n^j)$ only $o(z)$
+words can have this property, uniformly over the links.
+
+To verify the last assertion, suppose at least $\eta z$ words
+do, for fixed $\eta>0$. There are at most $jz/(\lambda n)$ active
+lines in the link. Starting in the indicated subfamily, repeatedly
+empty any originally active line whose positive current size is
+less than $\eta\lambda n/(2j)$. At least half the subfamily remains.
+From any remaining word successively replace and mark $j$ unmarked
+letters, keeping each new word in the remainder. At every step
+there are at least $\eta\lambda n/(2j)$ choices including possible
+retention of the old letter. The final marked set determines their
+ordered list up to $j!$ permutations, an impossibility since
+$z=o(n^j)$. Summing over the links uses at most $2^r$ incidences
+per word.
+
+Write $Z_1$ for words with one exterior letter and $Z_2$ for the
+rest. Initially charge each edge of $Z$ once to each endpoint.
+For a word of $Z_1$ with fewer than $\lambda^2 n$ extensions
+in $Z_1$ on removing its exterior letter, transfer its charges
+on edges into $Z_2$ to the other endpoints. Such a word now
+pays at most $(j-1)w+O_r(\lambda n)$, apart from the exceptional
+words already bounded. Its active inner directions each have
+at most $w$ inner replacements. For a word of $Z_1$ with
+at least $\lambda^2 n$ such extensions, apply the preceding
+active-direction conclusion at threshold $\lambda^2$.
+It pays at most
+\[
+ (j-2)n+(n-w)+O_r(\lambda n)\le(j-1)w+O_r(\lambda n)
+\]
+when $j\ge2$, since $j(1-a)<1$. For $j=1$ all such words
+are exceptional. Adding $2w$ for contacts proves the required
+estimate on $Z_1$.
+
+Each typical word in $Z_2$ initially pays at most
+$(j-1)n+O_r(\lambda n)$. Transfers reach only words with two
+exterior letters. If at most one exterior direction is active,
+they add at most $w+O_r(\lambda n)$, within the budget $(j+1)w$
+since $j(1-a)<1$. The total transfers to words with both
+exterior directions active are $O_r(\lambda ny)$.
+Indeed write such an edge as
+\[
+ L\cup\{i\}\longrightarrow L\cup\{b\},
+ \qquad L=K\cup\{h\},
+\]
+with $i$ inside, $b,h$ outside and $K$ inside. The line
+$K\cup\{b\}$ is active, giving at most $r y/(\lambda n)$ choices
+for it, with $b$ identified by its color. There are at most $n$
+choices of $i$ and fewer than $\lambda^2 n$ choices of $h$ by the
+transfer rule on $K\cup\{i\}$. This proves \eqref{diff} on
+letting $\lambda$ decrease to zero.
+
+Finally $jh_j(x)\le x$ for $0\le x\le1$, so the saving in
+\eqref{diff} covers $jwQH_j(|Z|/Q)$. Combine all savings using
+\eqref{subadd} and the Lipschitz bound, which absorbs the discarded
+words. This proves \eqref{extgeneral}. Apply \eqref{scale} to
+obtain \eqref{extsmall}.
+\end{proof}
+
+\section{Locating the partial link}
+Take maximizers $X$ of limiting density $p\in[1/2,1]$,
+already within $o(n^r)$ words of a complete family $\cl{A_0}$.
+At $p=1/2$ use whichever orientation has this property. We use
+$m,k,t$ for the parameters in this orientation. Put $l=r-1$
+and $a=p^{1/r}$. We allow $p=1$ throughout.
+
+Round the letters as follows. Include $i$ in $A$ if at least
+half the $l$-sets in $A_0\setminus\{i\}$ extend by $i$ to a word
+of $X$. Since the sum of errors in these links is at most
+$r|X\sym\cl{A_0}|$, this changes only $o(n)$ letters. Set
+\[
+ w=|A|,\quad H=\cl A\setminus X,\quad Y=X\setminus\cl A,
+ \quad h=|H|,\quad y=|Y|,\quad T=h+y,\quad Q=w^l/l!.
+\]
+Then $w/n\to a$, $T=o(n^r)$. Every one-letter link in $H$ has
+size at most $(1/2+o(1))Q$, and so does the inner part $P$
+of each exterior one-letter link in $Y$. This follows because
+changing $o(n)$ letters affects each test by $o(Q)$.
+
+\begin{lemma}\label{loc}
+One has $T=O(n^l)$ and $2e(X)\le R(m)+o(n^r)$.
+If $t/S_k\to\theta\in(0,1)$, there are $k$ letters $A_*$ and
+$v\notin A_*$ for which
+\begin{equation}\label{almostlink}
+ |\cl{A_*}\setminus X|+|X\setminus\cl{A_*\cup\{v\}}|=o(n^l).
+\end{equation}
+If $m=N_b+o(n^l)$ for an integer $b$, then $w=b$ and $T=o(n^l)$.
+\end{lemma}
+\begin{proof}
+For holes use the same one-letter extraction as in the proof of
+Lemma~\ref{exterior}, now on $w$ letters. On each extracted
+link of relative size $u$ in units $Q$, the doubled internal
+count is at most $lwQ(u-h_l(u))$ up to the summed errors.
+On the unassigned part the active-direction argument gives at
+most $(l-1)w$ per word on average up to those errors.
+Write
+\[
+ L_H=lw h-2e(H),\qquad
+ L_Y=(l+2)wy-2e(Y)-2e(Y,\cl A).
+\]
+There is a constant $\kappa>0$ for which
+\begin{equation}\label{loss}
+ L_H+L_Y\ge\kappa wT-o(nT).
+\end{equation}
+Indeed when the family under consideration has size $\Omega(n^l)$,
+apply the preceding estimates for $H$ or \eqref{pure}--\eqref{diff}
+at $j=l$ for $Y$. Pure links have $u\le1/2+o(1)$ and mixed
+pieces have $v\le a^{-l}-1+o(1)<1$, so $lh_l(x)/x$ is bounded
+below by a positive constant on the indicated ranges. When a
+family has size $o(n^l)$ use \eqref{scale} or \eqref{extsmall}
+to save at least $w-o(n)$ per word. Here and below a zero error
+family contributes zero. The claims on scales may be proved on
+further subsequences, covering arbitrary sequences by contradiction.
+
+Deleting holes and allowing all contacts from $Y$ gives
+\begin{equation}\label{round}
+ 2e(X)\le B_w+(r+1)w(m-N_w)-L_H-L_Y+O_r(T).
+\end{equation}
+For consecutive complete families
+\[
+ B_{i+1}-B_i=(r+1)c_i S_i.
+\]
+Thus $B_w-B_k=(r+1)w(N_w-N_k)+o(n)(T+t)$ since
+$|N_w-N_k|\le T+t$ and $w,k\sim an$. Compare with
+$2e(X)\ge R(m)\ge B_k$. Equation~\eqref{loss} implies
+$T=O(t)$ and hence $T=O(n^l)$, $w=k+O(1)$.
+The same reasoning with reference $b$ and lower bound
+$B_b-2D|m-N_b|$ gives $T=O(|m-N_b|)$ in the last assertion.
+The step sizes near $b$ are of order $n^l$, forcing $w=b$.
+
+We keep the precise loss at scale $n^l$. Record each extracted
+hole part as a negative mass $-u$, each $P$ and $E$ as positive
+masses $u,v$, and the two unassigned parts with the corresponding
+signs. All are in units $Q$. For parts of size $o(Q)$ outside
+this extraction the linear savings suffice. Up to $o(1)$ the
+sum of the signed masses is
+\[
+ (m-N_w)/Q=k-w+t/S_k+o(1).
+\]
+By \eqref{subadd} the loss divided by $wQ$ is at least
+$l h_l(t/S_k)-o(1)$. With \eqref{round} and \eqref{scale} this
+is precisely the upper bound $R(m)+o(n^r)$.
+
+For an interior limit $\theta$ equality is forced at this scale,
+since $R(m)$ is attainable. We justify concentration even if the
+number of parts grows. Order the absolute masses by decreasing
+size, extract limits $x_i$ with fixed signs $\sigma_i$, and let
+$d_0$ be the limiting total absolute mass minus $\sum_i x_i$.
+Extract also the limiting signed remainder $d_1$, with
+$|d_1|\le d_0$. The tail after $b$ terms has maximum mass
+$O(1/b)$, and $lh_l(x)/x\to1$ at zero. Thus in the limit
+\[
+ lH_l(\theta)\ \ge\ \sum_i lH_l(x_i)+d_0,\qquad
+ \theta\equiv\sum_i\sigma_i x_i+d_1\pmod 1.
+\]
+Since $lH_l(d_1)<|d_1|$ for $d_1\ne0$, \eqref{subadd} gives
+$d_0=0$. No unassigned part has positive limiting mass, by its
+strict linear saving, and no $E$ does by strictness in
+\eqref{mixed} for $l>1$. Two positive remaining masses are
+impossible by strictness in \eqref{subadd}, since each is at
+most $1/2$. Exactly one remains. If positive in sign, it is
+$\theta$, $w=k$ and the corresponding exterior letter is $v$.
+If negative, its absolute size is $1-\theta$, $w=k+1$ and the
+hole letter is $v$. Removing that letter from $A$ gives $A_*$.
+Both descriptions imply \eqref{almostlink}.
+\end{proof}
+
+\section{Inserting a small family into a dense one}
+\begin{lemma}\label{insert}
+Fix $l\ge2$ and let $z/\binom wl\to\beta\in(0,1)$ as
+$w\to\infty$. For $1\le s=o(w^l)$ there is a constant $\tau>0$
+depending on $l,\beta$ such that eventually
+\[
+ 2M_l(w,z+s)-2M_l(w,z)\ge 2M_l(w,s)+\tau ws .
+\]
+\end{lemma}
+\begin{proof}
+Choose a shifted optimizer $U$ at size $z$. After passage to
+subsequences Lemma~\ref{shifted}, with complementation and label
+reversal if necessary, gives two possibilities. Up to $o(w^l)$
+errors it is a complete family on $b$ letters, or the complement
+of one, with $b/w\to\alpha\in(0,1)$. Choose the scale $j\le l-1$
+of $s$ as in \eqref{scale}.
+
+We first describe insertions for the ideal families. If the empty
+region is the complete family on $b$ letters, take an optimizer
+of size $s$ in this region. Each word has $l(w-b)$ contacts
+with the occupied part. For $j\ge1$ we have
+\begin{equation}\label{vary}
+ 2M_l(w,s)-2M_l(b,s)\le 2j(w-b)s+o(ws).
+\end{equation}
+Indeed differentiate $jxQ_j(x)G_j(s/Q_j(x))$ on $[b,w]$
+away from the finitely many break points. With $u=s/Q_j(x)$
+the derivative is
+\[
+ js\big((j+1)G_j(u)/u-jG'_j(u)\big)\le2js
+\]
+since $G_j(u)\le u$ and $G'_j(u)\ge1-1/j$ where defined.
+Use continuity and \eqref{scale} at the endpoints. For $j=0$
+the difference is $o(ws)$. Thus the gain exceeds $2M_l(w,s)$
+by a positive multiple of $ws$.
+
+If the occupied region is complete, use pieces with disjoint
+cores of $l-j$ letters, one exterior and all others interior.
+For $j=0$ simply use $s$ distinct words of this form. For $j\ge1$
+reserve $\lceil 2s/Q_j(w)\rceil+2=o(w)$ such cores. On the common
+pool of unused letters fill whole $j$-slices successively, with
+an optimal final partial slice if needed. These have capacity
+$(1+o(1))Q_j(w)$ each. Ignoring edges between pieces gives
+at least $2M_l(w,s)-o(ws)$ in doubled units. To see this,
+if $s/Q_j(w)$ stays bounded use the dense estimate for the
+partial slice, continuity of $G_j$ and \eqref{scale}. If the
+ratio diverges, all but $o(s)$ words are in whole slices and
+the main term is $jws$. Randomly permute the free letters in
+each slice. In expectation a fraction $\alpha^j+o(1)$ of all
+words have only the core exterior letter. Each such word has
+$b-l+1$ neighbors in the occupied region. Again there is a
+positive margin of order $ws$.
+
+For clarity, fix a realization with at least the indicated
+expected contacts. Randomly permute its letters within the two
+ground parts. Each orbit of $l$-sets under these permutations
+has size $\Omega(w^l)$, since both parts have linear size.
+Hence the expected number of inserted words already occupied in
+$U$ is $o(s)$. The expected number of contacts lost at erroneous
+occupied endpoints is $o(ws)$ by the same orbit bound. Delete
+overlaps, losing at most $O_l(w)$ per word, and complete to $s$
+arbitrarily. Some permutation retains the claimed margin. The
+two possible limiting ground proportions and the finitely many
+scales permit a common positive $\tau$.
+\end{proof}
+
+\section{Exactness and the passage back through shifts}
+\begin{proof}[Proof of Theorem~\ref{rec}]
+First take an optimizer satisfying the initial approximation of
+Section 4 with limiting density above half. Pass to a subsequence
+with $t/S_k\to\theta\in(0,1)$. In \eqref{almostlink} let $h$
+count missing words on $A_*$, let $y$ count words outside
+$\cl{A_*\cup\{v\}}$, and let $z=t+h-y$ count actual link words.
+Both $h,y=o(n^l)$. Put $P=r(k-r)$, $c=c_k$ and $L=l c$,
+the degree of the link graph. By counting contacts with the
+complete families as upper bounds and applying \eqref{extsmall}
+on $k+1$ letters,
+\begin{align*}
+ 2e(X)\le{}&B_k+2cz+2M_l(k,z)-2Ph+2M_r(k,h)\\
+            &+2cy+2M_l(k,y)+o(n(h+y)).
+\end{align*}
+Here \eqref{scale} permits changing $k+1$ to $k$ at cost $o(ny)$
+by continuity at bounded scaled sizes and the linear estimate
+at diverging ones. The same formula gives
+$2M_r(k,h)=2M_l(k,h)+o(nh)$.
+
+Remove $h$ places from the \emph{size} of the link. By
+complementation in that graph and Lemma~\ref{insert} applied
+at size $S_k-z$,
+\[
+ 2M_l(k,z-h)\ge2M_l(k,z)-2Lh+2M_l(k,h)+\tau kh .
+\]
+Next apply Lemma~\ref{insert} directly at size $z-h$ to add
+$y$ places, ending at $t$. Use the smaller of the two margins
+and interpret zero changes as equalities. Since $L+c=P+r$,
+substitution yields
+\[
+ 2e(X)\le R(m)-\tau k(h+y)+O_r(h)+o(n(h+y)).
+\]
+Optimality forces $h=y=0$. Replacing the link by an optimizer
+proves the exact assertion in this orientation.
+
+For any optimizer, shift repeatedly to a shifted family as in
+\cite[Lemma 3.1]{Zeng}. Every intermediate family is still optimal.
+The terminal family satisfies Lemma~\ref{shifted} and hence the
+conclusion just proved. If any family on reversing the shifts
+fails the conclusion, take the first failure. Its predecessor
+is between consecutive complete families. A single shift changes
+$O(n^{r-1})$ words, so the first failure still satisfies the
+initial approximation. Applied to a sequence of such first
+failures, the argument just given is a contradiction. This
+avoids any accumulation of errors over the shifts. Subsequence
+extraction gives the stated uniformity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bin}]
+For \eqref{second} take shifted maximizers and use
+Lemma~\ref{shifted} on subsequences of converging density,
+complementing if necessary. Lemma~\ref{loc} gives the required
+upper bound in that orientation. Both terms are attainable
+by construction. Compactness of the density interval gives
+uniformity. For limiting density in $(0,1/2)$ the strict
+comparison of the two entries of $F_r$ proves the final claim.
+
+At $m=N_k\ge V/2$ the complete orientation gives $T=0$ directly
+by Lemma~\ref{loc}. It remains to rule out the other orientation
+at a limiting tie. Put $s=2N_k-V\ge0$. If $X^c$ is close to
+a complete family at this scale, apply \eqref{round} and
+\eqref{loss} to it, with $w/n,k/n\to a=2^{-1/r}$.
+Since $|N_w-N_k|\le T+s$, comparison with $B_k$ gives
+\[
+ 2e(X)\le B_k+[D-(r+1)w]s-\kappa wT+o(n)(s+T).
+\]
+Here $(r+1)a>r$, since $(1+1/r)^r>2$. Thus $s=T=0$,
+giving precisely the allowed complement. These arguments
+first apply to shifted maximizers and then to every maximizer
+by the same first-failure argument, allowing either approximation
+at a tie. The case $N_k=V$ is immediate.
+\end{proof}
+
+\section{Finite comparisons and scope}
+As a check on the normalization we used a table of exact edge
+counts through dimension thirteen from the accompanying signed-order
+computations. The program \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/checks/dense_recursion.py}{\texttt{dense\_recursion.py}} reads that
+table as input. For $6\le n\le13$, $3\le r\le n/2$ and
+$V/2\le m<V$, it compares the two constructions in \eqref{second}
+with the table. The first is optimal in $4046$ of $4180$ tests.
+At least one is optimal in $4175$. The five misses are given
+below in ordinary edge counts, with $R^*(m)=R(V-m)+D(2m-V)$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&$r$&$m$&$M_r(n,m)$&$R(m)/2$&$R^*(m)/2$\\
+\midrule
+11&3&101&948&947&935\\
+12&3&139&1503&1501&1488\\
+12&4&268&3368&3359&3367\\
+13&3&186&2280&2277&2225\\
+13&4&366&5169&5160&5167\\
+\bottomrule
+\end{tabular}
+\end{center}
+The input table is supplied for comparison. Its optimality is
+independent of the proof and is not certified by this program.
+The program also tests the scalar kernel calculation on $910$
+rational laws and the transfer count on $336$ finite examples.
+Lean 4.34.1 checks $15$ declarations in \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/lean/DenseRecursion.lean}{\texttt{DenseRecursion.lean}}
+covering the kernel comparison, charging estimates, degree identities
+and the arithmetic of the final error correction. The analytic
+limits, combinatorial reductions and main theorems rely on the
+written proofs.
+The exact recursion leaves open the endpoint ranges in which
+the relative size of a link tends to zero or one. The second-order
+estimate alone does not determine the winner when both expressions
+are within its error. The proof gives no explicit starting dimension.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/Exact-Recursion-at-Positive-Density.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{AK} R. Ahlswede and G. O. H. Katona,
+\href{https://real.mtak.hu/21103/1/paper_37.pdf}{\emph{Graphs with
+maximal number of adjacent pairs of edges}}, Acta Math. Acad.
+Sci. Hungar. \textbf{32} (1978), 97--120.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}

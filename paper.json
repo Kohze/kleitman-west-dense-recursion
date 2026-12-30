@@ -1,0 +1,63 @@
+{
+  "id": "Exact-Recursion-at-Positive-Density",
+  "title": "Exact recursion at positive density in the Kleitman-West problem",
+  "authors": [
+    {
+      "given-names": "Robin",
+      "family-names": "Gounder",
+      "affiliation": "Vaionex Corporation",
+      "email": "robin@vaionex.com"
+    },
+    {
+      "given-names": "Samuel",
+      "family-names": "Schmidt",
+      "affiliation": "Vaionex Corporation, Cornell University"
+    }
+  ],
+  "date": "2026-12-30",
+  "abstract": "For fixed rank at least three, above half density and a fixed proportion away from the adjacent binomial sizes, every maximizing family consists of a complete family and an optimal link. A signed lexicographic order is optimal for a proportion tending to one of all sizes. We also obtain a second-order formula and classify maximizers at binomial sizes at least half the slice.",
+  "scope": "The proof uses the uniform asymptotics and the scalar inequality of Jiasheng Zeng. It gives no effective starting dimension. The finite comparison table records five misses for the two constructions taken together.",
+  "keywords": [
+    "Johnson graph",
+    "Kleitman–West problem",
+    "edge isoperimetry",
+    "extremal set theory",
+    "stability"
+  ],
+  "pages": 9,
+  "pdf": {
+    "path": "Exact-Recursion-at-Positive-Density.pdf",
+    "sha256": "27b6d0dc9450cdc366d95d3b9ef96a154ca01985ce5c2045e0b91977323abcf8",
+    "bytes": 264737
+  },
+  "tex": {
+    "path": "Exact-Recursion-at-Positive-Density.tex",
+    "sha256": "5d6920de5ac6715c2e8b097a03e9a97ed75e19c03a88ff75dc636c83fa15926a",
+    "bytes": 32182
+  },
+  "pdf_url": "https://github.com/Kohze/kleitman-west-dense-recursion/releases/download/v1.0.0/Exact-Recursion-at-Positive-Density.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-dense-recursion/releases/download/v1.0.0/Exact-Recursion-at-Positive-Density.tex",
+  "repository": "https://github.com/Kohze/kleitman-west-dense-recursion",
+  "source_directory": "https://github.com/Kohze/kleitman-west-dense-recursion/tree/v1.0.0/",
+  "citation": "Exact-Recursion-at-Positive-Density.bib",
+  "release": "https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.0.0",
+  "version": "v1.0.0",
+  "status": "preprint",
+  "resource_type": "report",
+  "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
+  "formal_scope": "The checks cover the kernel calculation, exterior charges, degree identities and error estimates. The continuous analysis, selection arguments and full theorems rely on the written proofs.",
+  "declarations": {
+    "DenseRecursion": 15
+  },
+  "lean_sources": [
+    "https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/lean/DenseRecursion.lean"
+  ],
+  "computations": [
+    "https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/checks/dense_recursion.py"
+  ],
+  "evidence": [
+    "https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/evidence/dense_recursion.json",
+    "https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-dense-recursion/blob/v1.0.0/evidence/maxima_through_13.csv"
+  ]
+}

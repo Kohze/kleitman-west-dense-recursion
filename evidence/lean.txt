@@ -1,0 +1,21 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+f497c7d5628ae81c40ead6fb5433c554008b1f593e66e89026a602a7261d1ee3  DenseRecursion.lean
+'DenseRecursion.completeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.kernelIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.kernelStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.ratioTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.mixedSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.exteriorFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.exteriorSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.roundedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.derivativeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.insertionMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.linkDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.closeErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseRecursion.tieMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.DenseRecursion
+Exit status 0
